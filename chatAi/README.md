@@ -27,6 +27,7 @@ VITE_FIREBASE_MESSAGING_SENDER_ID=xxxx
 VITE_FIREBASE_APP_ID=1:xxx:web:xxx
 VITE_RECAPTCHA_SITE_KEY=cle_publique_recaptcha_v3
 VITE_FUNCTIONS_REGION=us-central1
+VITE_OPENAI_FUNCTION_URL=https://us-central1-xxx.cloudfunctions.net/callOpenAI # optionnel (utile si émulateur)
 ```
 
 Activez App Check (reCAPTCHA v3) dans la console Firebase et récupérez la clé publique pour `VITE_RECAPTCHA_SITE_KEY`.

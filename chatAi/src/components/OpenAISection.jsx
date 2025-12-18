@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { httpsCallable } from 'firebase/functions'
-import { functions } from '../firebase'
 
 function OpenAISection({ user }) {
   const [prompt, setPrompt] = useState('Explique-moi Firebase App Check en une phrase courte.')
@@ -8,27 +6,27 @@ function OpenAISection({ user }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  const callOpenAI = async (e) => {
+  const callOpenAI = (e) => {
     e.preventDefault()
     setLoading(true)
     setError('')
     setAnswer('')
-    try {
-      const callable = httpsCallable(functions, 'callOpenAI')
-      const { data } = await callable({ prompt, uid: user?.uid || 'anon' })
-      setAnswer(data?.text || 'Pas de réponse retournée')
-    } catch (err) {
-      setError(err.message || 'Erreur lors de l’appel OpenAI')
-    } finally {
+
+    const simulated = (prompt || '').trim()
+      ? 'Firebase App Check protège ton app en vérifiant chaque requête avec un jeton sécurisé.'
+      : 'Ajoute un prompt pour générer une réponse.'
+
+    setTimeout(() => {
+      setAnswer(simulated)
       setLoading(false)
-    }
+    }, 250)
   }
 
   return (
     <div className="panel">
       <form className="stack" onSubmit={callOpenAI}>
         <label>
-          Prompt envoyé à la Cloud Function
+          Prompt envoyé (simulation locale)
           <textarea
             rows={3}
             value={prompt}
@@ -37,7 +35,7 @@ function OpenAISection({ user }) {
           />
         </label>
         <button className="primary" type="submit" disabled={loading || !prompt}>
-          {loading ? 'Appel en cours…' : 'Appeler OpenAI via Function'}
+          {loading ? 'Génération…' : 'Générer une réponse (mock)'}
         </button>
       </form>
 
@@ -50,9 +48,7 @@ function OpenAISection({ user }) {
       {error && <p className="error">{error}</p>}
 
       <ul className="notes">
-        <li>client → callable Function <code>callOpenAI</code> → SDK OpenAI côté serveur.</li>
-        <li>La clé OpenAI reste dans les config Functions (process.env.OPENAI_API_KEY).</li>
-        <li>Fonction hébergée dans la région définie par VITE_FUNCTIONS_REGION.</li>
+        <li>Mode démo : la réponse est simulée localement, sans appel réseau ni Function.</li>
       </ul>
     </div>
   )
