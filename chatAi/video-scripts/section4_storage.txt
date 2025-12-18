@@ -1,0 +1,19 @@
+SECTION 4 – STORAGE (≈2 min)
+--------------------------------
+Message clé
+- Stocker des fichiers (images/docs) pour l'utilisateur.
+- On génère un chemin uploads/{uid}/timestamp-nom.ext + métadonnées.
+
+Code (src/components/StoragePanel.jsx)
+- ref(storage, `uploads/${uid || 'anonymous'}/${Date.now()}-${file.name}`)
+- uploadBytes(..., { contentType, customMetadata: { uploader: uid } })
+- getDownloadURL(ref) pour montrer le lien
+
+Démo
+- Choisir un petit fichier
+- Upload → afficher l'URL cliquable
+
+Commit
+- git add src/components/StoragePanel.jsx src/App.jsx
+- git commit -m "feat: storage upload"
+- git push

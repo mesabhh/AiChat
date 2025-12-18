@@ -1,0 +1,14 @@
+SECTION 7 – HOSTING (≈1 min)
+------------------------------
+Étapes
+1) firebase init hosting (si pas déjà fait) → dossier "dist" (Vite build)
+2) npm run build
+3) firebase deploy --only hosting
+
+Démo
+- Ouvrir l'URL fournie par Firebase Hosting et montrer les features.
+
+Commit
+- git add .
+- git commit -m "chore: deploy hosting"
+- git push

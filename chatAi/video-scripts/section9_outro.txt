@@ -1,0 +1,5 @@
+SECTION 9 – OUTRO (≈30s)
+-------------------------
+- Récap rapide: Auth, Firestore CRUD, Storage upload, App Check + reCAPTCHA, OpenAI via Function, Hosting.
+- Appel à l'action style youtubeur (like/subscribe) si souhaité.
+- Remercier et rappeler que le code + vidéo sont sur LÉA.

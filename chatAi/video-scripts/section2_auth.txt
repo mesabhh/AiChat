@@ -1,0 +1,32 @@
+SECTION 2 – AUTH GOOGLE + GITHUB (≈3 min)
+-----------------------------------------
+Points à dire
+- Auth externe = fournisseurs OAuth gérés par Firebase.
+- onAuthStateChanged pour synchroniser l'UI.
+- Boutons Google + GitHub + bouton logout.
+
+Code principal (src/firebase.js)
+--------------------------------
+import { initializeApp } from 'firebase/app'
+import { getAuth, GoogleAuthProvider, GithubAuthProvider } from 'firebase/auth'
+// ...config via .env
+const app = initializeApp(firebaseConfig)
+export const auth = getAuth(app)
+export const googleProvider = new GoogleAuthProvider()
+export const githubProvider = new GithubAuthProvider()
+
+Composant UI (src/components/AuthPanel.jsx)
+-------------------------------------------
+- signInWithPopup(auth, googleProvider)
+- signInWithPopup(auth, githubProvider)
+- signOut(auth)
+- onAuthStateChanged pour setUser + lever l'info au parent.
+
+Démo
+- Clique Google → accepte → montre userCard (nom + email + photo).
+- Clique logout.
+
+Commit
+- git add src/firebase.js src/components/AuthPanel.jsx src/App.jsx
+- git commit -m "feat: auth google + github"
+- git push

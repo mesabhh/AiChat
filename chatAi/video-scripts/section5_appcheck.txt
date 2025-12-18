@@ -1,0 +1,28 @@
+SECTION 5 – APP CHECK + reCAPTCHA (≈2 min)
+-------------------------------------------
+Rôle
+- Vérifie que les requêtes proviennent d'un client autorisé (reCAPTCHA v3 ici).
+- Protège Firestore, Storage, Functions.
+
+Config (src/firebase.js)
+```
+import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check'
+const recaptchaKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY
+if (recaptchaKey) {
+  initializeAppCheck(app, {
+    provider: new ReCaptchaV3Provider(recaptchaKey),
+    isTokenAutoRefreshEnabled: true,
+  })
+}
+```
+
+Steps
+1) Activer App Check sur Firebase console (web) + récupérer la clé publique v3.
+2) Renseigner VITE_RECAPTCHA_SITE_KEY dans .env.local
+3) Relancer `npm run dev`.
+4) Montrer dans l'UI que App Check est prêt (console log / Network headers `X-Firebase-AppCheck`).
+
+Commit
+- git add src/firebase.js
+- git commit -m "chore: enable app check"
+- git push

@@ -1,0 +1,34 @@
+SECTION 6 – OPENAI (≈3 min)
+-----------------------------
+Architecture
+- Client React → callable Function `callOpenAI` → OpenAI API → réponse JSON → UI.
+- La clé OpenAI reste dans les secrets Functions (pas dans le front).
+
+Client (src/components/OpenAISection.jsx)
+- httpsCallable(functions, 'callOpenAI')({ prompt, uid })
+- Affiche loading, réponse ou erreur
+
+Cloud Function (cloud-functions/openai-function.js)
+```
+import { onCall, HttpsError } from 'firebase-functions/v2/https'
+export const callOpenAI = onCall({ region: 'us-central1', secrets: ['OPENAI_API_KEY'], cors: true }, async (request) => {
+  const { prompt, uid } = request.data || {}
+  if (!prompt) throw new HttpsError('invalid-argument', 'prompt requis')
+  const apiKey = process.env.OPENAI_API_KEY
+  // fetch https://api.openai.com/v1/chat/completions (model gpt-4o-mini)
+  // return { text }
+})
+```
+
+Déploiement
+- cd cloud-functions && npm install
+- firebase functions:config:set openai.key="sk-..." (ou secret OPENAI_API_KEY)
+- firebase deploy --only functions:callOpenAI
+
+Démo
+- Taper un prompt court → afficher la réponse
+
+Commit
+- git add src/components/OpenAISection.jsx cloud-functions/openai-function.js src/App.jsx
+- git commit -m "feat: openai callable function client"
+- git push

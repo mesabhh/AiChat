@@ -1,0 +1,40 @@
+SECTION 3 – FIRESTORE STRUCTURE + CRUD (≈4 min)
+-------------------------------------------------
+Structure
+- Collection `notes`
+  - title: string
+  - content: string
+  - uid: string (owner)
+  - createdAt / updatedAt: timestamp
+
+Code UI (src/components/FirestorePanel.jsx)
+- Collection ref = collection(db, 'notes')
+- Filtre par uid quand connecté : query(where('uid', '==', user.uid), orderBy('createdAt', 'desc'))
+- addDoc({ title, content, uid, createdAt, updatedAt })
+- updateDoc(doc(db, 'notes', id), { content }) via prompt
+- deleteDoc(doc(db, 'notes', id))
+- onSnapshot pour temps réel
+
+Règle de sécurité (firestore.rules)
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /notes/{id} {
+      allow read, update, delete: if request.auth != null && request.auth.uid == resource.data.uid;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.uid;
+    }
+  }
+}
+```
+
+Démo
+- Créer une note connectée
+- Modifier via bouton "Modifier"
+- Supprimer
+- Montrer le filtrage par uid (se reconnecter avec un autre compte si possible)
+
+Commit
+- git add src/components/FirestorePanel.jsx firestore.rules src/App.jsx
+- git commit -m "feat: firestore crud notes"
+- git push

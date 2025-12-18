@@ -1,0 +1,6 @@
+SECTION 1 – INTRO (≈1 min)
+--------------------------------
+Pitch: "Hey devs, on construit une mini app Firebase + OpenAI : Auth Google/GitHub, CRUD Firestore, upload Storage, App Check + reCAPTCHA, Function OpenAI, Hosting."
+Affiche le repo dans VS Code + onglet navigateur Vite.
+Annonce : chaque bloc technique → petit commit + push.
+Premier push : git add . && git commit -m "chore: scaffold" && git push.

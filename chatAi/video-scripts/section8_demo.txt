@@ -1,0 +1,13 @@
+SECTION 8 – DEMO FINALE (≈2 min)
+----------------------------------
+Checklist live
+- Connexion Google
+- Créer/éditer/supprimer une note Firestore
+- Upload un fichier + ouvrir le lien Storage
+- Appeler OpenAI avec un prompt court
+- Montrer le site hébergé (URL Hosting)
+
+Commit final
+- git add .
+- git commit -m "chore: final demo state"
+- git push
